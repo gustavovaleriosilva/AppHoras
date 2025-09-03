@@ -1,0 +1,55 @@
+{
+  "project_info": {
+    "project_number": "466475361105",
+    "firebase_url": "https://appautomalogica-9c889.firebaseio.com",
+    "project_id": "appautomalogica-9c889",
+    "storage_bucket": "appautomalogica-9c889.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:466475361105:android:b12186aacf5b2b33",
+        "android_client_info": {
+          "package_name": "com.automalogica.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "466475361105-s2fe0u1aahjgvcodq9iq3rtc18ibb3k2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.automalogica.app",
+            "certificate_hash": "97c73709abe455f31813309c95ccd204d1130798"
+          }
+        },
+        {
+          "client_id": "466475361105-6vict3vpg6jtgoc59kfeerdn4k3e4hl3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC7GOSVC1y1fYoskJf5UkFNy7lwKjqxu6g"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 1
+        },
+        "appinvite_service": {
+          "status": 2,
+          "other_platform_oauth_client": [
+            {
+              "client_id": "466475361105-6vict3vpg6jtgoc59kfeerdn4k3e4hl3.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        },
+        "ads_service": {
+          "status": 2
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,42 @@
+atividade-projeto {
+    .no-padding {
+        padding: 0px !important;
+        margin:0px!important;
+        width: 100%;
+    }
+    .text-input{
+        background-color: #fff;
+        margin-top: 1px!important;
+        margin-bottom: 1px!important;
+        margin-left: 10px!important;
+        margin-right: 10px!important;
+        padding: 0;
+        width: 90%;
+    }
+    .text-input-ios {
+    }
+    .subat{
+        margin-top: 1px!important;
+        margin-bottom: 1px!important;
+        margin-left: 10px!important;
+        margin-right: 10px!important;
+        padding: 0;
+        width: 90%!important;
+
+    }
+    .label-ios {
+        margin: 1px 0px 1px 0;
+    }
+    .button-block {
+        display: block;
+        clear: both;
+        width: 90%;
+        contain: strict;
+        margin-left: 10px;
+        margin-right: 10px;
+    }
+
+
+
+
+}

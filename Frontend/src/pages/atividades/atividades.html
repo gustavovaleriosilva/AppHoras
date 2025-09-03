@@ -1,0 +1,180 @@
+<!--
+Generated template for the Atividades page.
+
+See http://ionicframework.com/docs/v2/components/#navigation for more info on
+Ionic pages and navigation.
+-->
+<ion-header>
+
+  <ion-navbar>
+    <ion-title>
+      <b>
+        <font size=5>Atividades</font>
+      </b>
+    </ion-title>
+    <button ion-button icon-start menuToggle="left">
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-buttons end>
+      <button ion-button icon-end (click)="openProjetosAtivos()">
+        <div style="float:left">
+          <font size=2>Projetos
+            <br>Ativos</font>
+          <!--          <label>Flash</label>-->
+        </div>
+        <ion-icon name="construct"></ion-icon>
+      </button>
+    </ion-buttons>
+  </ion-navbar>
+</ion-header>
+
+<!-- <ion-content (swipeleft)="doL()" (swiperight)="doR()" padding no-lines no-border > -->
+<ion-content (swipeleft)="doL()" (swiperight)="doR()" padding no-lines no-border>
+  <div [ngClass]="isCore() ? 'borda' : 'nada'">
+    <ion-list>
+      <ion-item>
+
+        <button ion-button outline item-start round (click)="diaAnterior()" large icon-only>
+          <ion-icon name="arrow-back"></ion-icon>
+        </button>
+
+        <!-- ESCOLHE DATA -->
+        <p (click)="escolheDia()" align="center">
+          <font size=4 color="'#000000'">
+            <b>{{diaSemana}}
+              <br> {{dataFormatadaTela}} </b>
+          </font>
+        </p>
+
+        <button ion-button outline item-end round (click)="diaProximo()" large icon-only>
+          <ion-icon name="arrow-forward"></ion-icon>
+        </button>
+
+      </ion-item>
+    </ion-list>
+    <ion-item no-lines>
+      <ion-label>
+        <b>RDA (Modo detalhado)</b>
+      </ion-label>
+      <ion-toggle  *ngIf="!blockNote" [(ngModel)]="isDetalhado" (tap)="getIsDetalhado()" (press)="getIsDetalhado()" (click)="getIsDetalhado()"></ion-toggle>
+    </ion-item>
+
+    <ion-list *ngIf="isDetalhado">
+      <ion-item no-lines>
+        <ion-label style="padding-left:40px">
+          <b>Banco de horas</b>
+        </ion-label>
+        <ion-toggle  [(ngModel)]="isBancoDeHoras" (ionChange)="getIsBancoDeHoras($event)"></ion-toggle>
+      </ion-item>
+    </ion-list>
+
+    <ion-list *ngIf="!isDetalhado">
+      <ion-item no-lines no-border *ngIf="numeroAtivos==2">
+        <ion-badge *ngIf="numeroAtivos==2" item-start>{{arrAtv[0].prj}}
+          <br>{{arrAtv[0].nome}}
+          <br>{{range2}}</ion-badge>
+        <ion-badge *ngIf="numeroAtivos==2" item-end>{{arrAtv[1].prj}}
+          <br>{{arrAtv[1].nome}}
+          <br>{{100-range2}}</ion-badge>
+      </ion-item>
+      <ion-item no-lines ngClass="espacoInferior" *ngIf="numeroAtivos==2">
+        <ion-range pin="true" (ionChange)='mudouRange2()' min="0" max="100" step="10" snaps="false" color="primary" [(ngModel)]="range2"></ion-range>
+      </ion-item>
+
+
+      <ion-item no-lines no-border *ngIf="numeroAtivos==3">
+        <ion-row>
+          <ion-col>
+            <div>
+              <ion-badge ngClass="tam" item-start>
+                <font size=0.1>{{arrAtv[0].prj}}
+                  <br>{{arrAtv[0].nome}}
+                  <br>{{range3.lower}}</font>
+              </ion-badge>
+            </div>
+          </ion-col>
+          <ion-col center text-center>
+            <ion-badge ngClass="tam">
+              <font size=0.1>{{arrAtv[1].prj}}
+                <br>{{arrAtv[1].nome}}
+                <br>{{range3.upper- range3.lower}}</font>
+            </ion-badge>
+          </ion-col>
+          <ion-col>
+            <ion-badge ngClass="tam" style="float: right;" item-end right>
+              <font size=0.1>{{arrAtv[2].prj}}
+                <br>{{arrAtv[2].nome}}
+                <br>{{100-range3.upper}}</font>
+            </ion-badge>
+          </ion-col>
+        </ion-row>
+      </ion-item>
+      <ion-item no-lines *ngIf="numeroAtivos==3">
+        <ion-range (ionChange)='mudouRange3()' pin="false" dualKnobs="true" min="0" max="100" step="10" snaps="false" color="primary"
+          [(ngModel)]="range3"></ion-range>
+      </ion-item>
+    </ion-list>
+
+    <ion-list *ngFor="let prj of atvProj.listaProjetos; let i_p = index" no-lines [ngClass]="prj.projetoAtivo ? 'bold' : 'out'">
+      <atividade-projeto [currentdate]="dataFormatadaTela" [isDetalhado]='isDetalhado' [isBancoDeHoras]="isBancoDeHoras" [projeto]='prj' [listaPRJ]='atvProj' [numeroAtivos]='numeroAtivos'   (clicou)='onClick(prj.listaAtividades)'
+        (mudouIonChange)='updateToogle($event,prj.projetoAtivo,prj.listaAtividades,prj.NomeProjeto)'>
+      </atividade-projeto>
+    </ion-list>
+
+    <p *ngIf="isSemProjetos()"></p>
+    <p *ngIf="isSemProjetos()" align="center">
+      <font size=4>Nenhum projeto ativo </font>
+    </p>
+    <p *ngIf="isSemProjetos()" align="center">
+      <font size=4>Para ativar um projeto clique no botão 'Projetos Ativos' no lado direito do menu superior</font>
+    </p>
+    <!--
+<button ion-button block small round (click)="postDados()">
+Enviar Atividades
+</button>
+-->
+    <br>
+    <br>
+  </div>
+
+  <ion-fab bottom right #fab>
+    <button ion-fab [color]="(service.semPreenchimento?.length === 0) ? 'secondary' : 'danger'" (click)="defineFAB(fab)">
+      <font size="5" *ngIf="(service.semPreenchimento?.length !== 0)">
+        <b>{{service.semPreenchimento?.length}}</b>
+      </font>
+      <ion-icon [name]="(service.semPreenchimento?.length === 0) ? 'thumbs-up' : 'flag'"></ion-icon>
+    </button>
+    <ion-fab-list side="left">
+      <ion-badge color="danger" *ngIf="(service.semPreenchimento?.length !== 0)" class="labelFAB">Lançamentos pendentes</ion-badge>
+      <ion-badge color="secondary" *ngIf="(service.semPreenchimento?.length === 0)" class="labelFAB">Lançamentos em dia!</ion-badge>
+      <div *ngIf="(service.semPreenchimento?.length !== 0)" class="labelFAB"></div>
+      <div *ngIf="(service.semPreenchimento?.length === 0)" class="labelFAB"></div>
+    </ion-fab-list>
+    <ion-fab-list side="top">
+      <button ion-fab color="danger" *ngFor="let dia of service.semPreenchimento; let i_a = index" (click)="vaiParaDia(dia, fab)">
+        <ion-icon name="warning"></ion-icon>
+        <div class="labelFAB">{{dia | date:'dd/MM/yyyy'}}</div>
+      </button>
+
+    </ion-fab-list>
+  </ion-fab>
+
+</ion-content>
+
+<!-- <ion-footer style="background-color: #ffffff;">
+  <ion-grid>
+    <ion-row no-padding no-margin class="vertical-align-content">
+      <ion-col col-3 no-padding>
+
+      </ion-col>
+      <ion-col col-2 no-padding>
+        <ion-title center class="vertical-align-content">
+          <img src="/src/assets/img/logo_transparente.png">
+        </ion-title>
+      </ion-col>
+      <ion-col col-3 no-padding>
+
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-footer> -->

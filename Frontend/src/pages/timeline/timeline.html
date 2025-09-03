@@ -1,0 +1,104 @@
+<!--
+  Generated template for the Timeline page.
+
+  See http://ionicframework.com/docs/v2/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+<ion-header>
+
+	<ion-navbar>
+		<ion-title>Protótipo APP 2.0</ion-title>
+	</ion-navbar>
+
+</ion-header>
+
+<ion-content>
+	<div [ngClass]="isCore() ? 'borda' : 'nada'">
+
+		<ion-item  no-lines>
+			<ion-label>Detalhado</ion-label>
+			<ion-toggle style="padding:4px;padding-top:7px" [(ngModel)]="isDetalhado"></ion-toggle>
+		</ion-item>
+
+		<div *ngIf="isDetalhado">
+
+			<ion-item  no-lines>
+				<ion-label>Observações gerais</ion-label>
+				<ion-toggle style="padding:4px;padding-top:7px" [(ngModel)]="isObsGeral"></ion-toggle>
+			</ion-item>
+			<div *ngIf="isObsGeral">
+				<ion-item>
+					<!--<ion-label color="primary">Observações Gerais</ion-label>-->
+					<ion-input [(ngModel)]="ObsGeral" placeholder="Observações gerais"></ion-input>
+				</ion-item>
+			</div>
+
+
+			<!--
+			<ion-item>
+				<ion-label>Horário início</ion-label>
+				<ion-datetime displayFormat="HH:mm" doneText="Feito" cancelText="Cancelar" hourValues="22,23,0,1,2,3,4,5,6" minuteValues="0,15,30,45,59"
+				 [(ngModel)]="NotInicio"></ion-datetime>
+			</ion-item>
+			<ion-item>
+				<ion-label>Horário final</ion-label>
+				<ion-datetime displayFormat="HH:mm" doneText="Feito" cancelText="Cancelar" hourValues="22,23,0,1,2,3,4,5,6" minuteValues="0,15,30,45,59"
+				 [(ngModel)]="NotFinal"></ion-datetime>
+			</ion-item>
+
+		<br>
+		<div *ngIf="isNulo(NotInicio)">
+				não preenchido horário de início
+		</div>
+		<div *ngIf="isNulo(NotFinal)">
+				não preenchido horário de final
+		</div>
+			-->
+
+			<!--
+			<ion-item padding>
+				<button ion-button item-end small (click)="addAtv()">Nova atividade</button>
+			</ion-item>
+			-->
+
+			<!--
+			<ion-item>
+				<h1></h1>
+			</ion-item>
+		-->
+			<br>
+  <ion-list>
+			<ion-list-header  no-lines>
+					<font size=4>Atividades</font>
+					<button ion-button icon-only item-end clear>
+						<!-- <ion-icon name="cog"></ion-icon> -->
+					</button>
+				</ion-list-header>
+
+				<ion-item no-lines>
+						<button ion-button item-end small (click)="showPrompt()">Nova atividade</button>
+					</ion-item>
+			<div style='margin:25px; text-align: justify;  text-justify: inter-word;'  *ngIf="NaoTemSubatividades()">
+					<font color='red'>Sem atividades! <br> No preenchimento detalhado é obrigatório o preenchimento dos horários das atividades.</font> <br>
+					<font>Clique no botão nova atividade para continuar o preenchimento.</font>
+			</div>
+			
+			<ion-list *ngFor="let subatv of subAtividades; let i_p = index" no-lines>
+				<ion-item-sliding #item>
+					<ion-item no-lines>
+						{{subatv.inicial}} até {{subatv.final}} <br> <font size=2>{{subatv.obs}}</font>
+					</ion-item>
+					<ion-item-options side="right">
+						<button ion-button color="danger" (click)="deleteSubAt(i_p)">Remover</button>
+					</ion-item-options>
+				</ion-item-sliding>
+			</ion-list>
+		</ion-list>
+
+		</div>
+
+		<!--	{{ dataValidaNoite(NotInicio,NotFinal) }}
+		{{ dataValida(NotInicio,NotFinal) }}
+		<br> {{ NotInicio }} - {{NotFinal}} -->
+	</div>
+</ion-content>

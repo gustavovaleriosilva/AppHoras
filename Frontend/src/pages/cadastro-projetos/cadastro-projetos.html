@@ -1,0 +1,66 @@
+<!--
+  Generated template for the CadastroProjetos page.
+
+  See http://ionicframework.com/docs/v2/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+<ion-header>
+
+  <ion-navbar>
+    <ion-title>cadastroProjetos</ion-title>
+  </ion-navbar>
+
+</ion-header>
+
+
+<ion-content padding>
+
+
+
+ <ion-item>
+    <ion-label color="primary" floating>Nome do Projeto</ion-label>
+    <ion-input></ion-input>
+  </ion-item>
+
+  <ion-item>
+     <ion-label color="primary" floating>Centro de Custo</ion-label>
+     <ion-input></ion-input>
+   </ion-item>
+
+  <ion-item>
+      <ion-toggle [(ngModel)]="desenvolvimento" (ionChange)="updateItem(p1Ativo)" checked="false"></ion-toggle>
+      <ion-label>
+        <b><font [color]="getEstilo(desenvolvimento)">Desenvolvimento</font></b>
+      </ion-label>
+  </ion-item>
+
+  <ion-item>
+      <ion-toggle [(ngModel)]="taf" (ionChange)="updateItem(taf)" checked="false"></ion-toggle>
+      <ion-label>
+        <b><font [color]="getEstilo(taf)">TAF</font></b>
+      </ion-label>
+  </ion-item>
+
+  <ion-item>
+      <ion-toggle [(ngModel)]="tac" (ionChange)="updateItem(tac)" checked="false"></ion-toggle>
+      <ion-label>
+        <b><font [color]="getEstilo(tac)">TAC</font></b>
+      </ion-label>
+  </ion-item>
+
+  <ion-item>
+      <ion-toggle [(ngModel)]="treinamento" (ionChange)="updateItem(treinamento)" checked="false"></ion-toggle>
+      <ion-label>
+        <b><font [color]="getEstilo(treinamento)">Treinamento</font></b>
+      </ion-label>
+  </ion-item>
+
+  <ion-item>
+      <ion-toggle [(ngModel)]="outros" (ionChange)="updateItem(outros)" checked="false"></ion-toggle>
+      <ion-label>
+        <b><font [color]="getEstilo(outros)">Outros</font></b>
+      </ion-label>
+  </ion-item>
+</ion-content>
+
+

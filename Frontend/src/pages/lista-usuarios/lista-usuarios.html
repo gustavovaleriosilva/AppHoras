@@ -1,0 +1,47 @@
+
+<ion-header>
+  <ion-navbar>
+    <ion-title>Lista de Usuários</ion-title>
+    <button ion-button icon-start menuToggle="left">
+       <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-buttons end>
+     <button ion-button (click)="doPrompt()" icon-only>
+       <ion-icon ios="ios-add-circle" md="md-add-circle"></ion-icon>
+    </button>
+   </ion-buttons>
+  </ion-navbar>
+</ion-header>
+
+
+<ion-content padding>
+    <ion-card *ngFor="let user of this.service.listuser">
+      <ion-card-content>
+        <h1> {{user.usuario}}</h1>
+        <p> {{user.senha}}</p>
+        <div>
+          <table>
+            <tr>
+              <td *ngIf="!user.status">
+                <button ion-button (click)="lockAppHourByUser(0, user.ID)" icon-only style="background-color: red;">
+                  <ion-icon ios="ios-lock" md="md-lock" style="cursor: pointer"></ion-icon>
+                </button>
+                <!-- <span style="color:red">Usuário bloquado para edição</span> -->
+              </td>
+              <td *ngIf="user.status">
+                <button ion-button (click)="lockAppHourByUser(1, user.ID)" icon-only>
+                  <ion-icon ios="ios-unlock" md="md-unlock" style="cursor: pointer"></ion-icon>
+                </button>
+                <!-- <span style="color:#387EF5">Usuário liberado para edição</span> -->
+              </td>
+            </tr>
+          </table>
+        </div>
+      </ion-card-content>
+    </ion-card>
+    <button ion-button color="secondary" block (click)="doPrompt()">
+        Cria Novo Usuário
+    </button>
+
+
+</ion-content>

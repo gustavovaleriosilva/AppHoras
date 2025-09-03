@@ -1,0 +1,100 @@
+<ion-header >
+  <ion-navbar >
+    <ion-title >
+      <!--{{device}}-->
+      <font *ngIf="isLogged">{{user}}</font>
+      <font *ngIf="!isLogged">Automalógica</font>
+    </ion-title>
+    <button ion-button menuToggle="left">
+	     <ion-icon *ngIf="isLogged"  name="menu"></ion-icon>
+    </button>
+<button ion-button menuToggle="right" right>
+	     <ion-icon *ngIf="isLogged"  name="menu"></ion-icon>
+    </button>
+    <!--    <button ion-button (click)="presentPopover()" right>
+       <ion-icon name="add"></ion-icon>
+    </button>-->
+
+  </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+  <div [ngClass]="isCore() ? 'borda' : 'nada'">
+
+<!-- BARRA SUPERIOR
+ [ngClass]="prj.projetoAtivo ? '#0000ff' : '#808080'"
+<div  showWhen="tablet, core" style="height: 80px; width: 80%; background-color: rgb(0,120,220); float:top">
+</div>
+-->
+<!-- BARRA ESQUERDA
+<div showWhen="tablet, core" style="height: 70%; width: 15%; background-color: rgb(0,120,220); float:left">
+  <ion-list>
+    <button round ion-item *ngFor="let p of pages" (click)="openPage(p)">
+      {{p.title}}
+    </button>
+  </ion-list>
+</div>
+
+<!-- BARRA SEPARAÇÃO
+<div showWhen="tablet, core" style="float:left; height: 70%; width: 3%; background-color: rgb(245,245,245);">
+</div>
+
+<div showWhen="tablet, core" style="float:top; height: 3%; width: 80%; background-color: rgb(245,245,245);">
+</div>
+<!-- APLICATIVO -->
+
+
+
+  <font *ngIf="isLogged" align="center" size=4><p>Controles internos </p> <p>Automalógica</p><br></font>
+  <font *ngIf="isLogged" > Olá, {{user}}</font>
+  <br>
+  <br>
+  <br>
+  <!--isLogged=!isLogged;login()-->
+<button *ngIf="!isLogged" ion-button block small round [color]="isLogged ? 'secondary' : 'primary'" [attr.outline]="isLogged ? '' : null"   icon-start (click)="doPrompt()">
+  <font *ngIf="!isLogged">Faça o login</font>
+</button>
+
+  <!--
+  <button *ngIf="isLogged" ion-button (click)="openPage(pageAtv)">AtividadesPage</button>
+
+      <button  *ngIf="isLogged" ion-button (click)="usersPage()">Lista de Usuários</button>
+          <button  *ngIf="isLogged" ion-button (click)="logoff()">LOGOFF</button>
+  -->
+
+    <!--
+  <ion-card>
+    <ion-card-content *ngFor="let user of users">
+      <h1> {{user.usuario}}</h1>
+      <p> {{user.senha}}</p>
+    </ion-card-content>
+  </ion-card>
+    testes
+    {{users.usuario}}
+    {{users.senha}}
+
+  <button ion-button [navPush]="usersPage()"></button>
+  <ion-list>
+    <form (ngSubmit)="logForm()">
+    <ion-item>
+      <ion-label>Todo</ion-label>
+      <ion-input type="text" [(ngModel)]="todo.title" name="title"></ion-input>
+    </ion-item>
+    <ion-item>
+      <ion-label>Description</ion-label>
+      <ion-textarea [(ngModel)]="todo.description" name="description"></ion-textarea>
+    </ion-item>
+    <button ion-button type="submit" block>Add Todo</button>
+    </form>
+  </ion-list>
+-->
+<!--
+    <p>
+    {{todo.title}}
+    {{todo.description}}
+    <p>
+    <button ion-button color="secondary" block (click)="doPrompt()">Show Prompt Alert</button>
+-->
+
+</div>
+</ion-content>

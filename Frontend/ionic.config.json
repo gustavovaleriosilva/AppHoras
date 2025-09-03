@@ -1,0 +1,7 @@
+{
+  "name": "automalogica",
+  "integrations": {
+    "cordova": {}
+  },
+  "type": "ionic-angular"
+}

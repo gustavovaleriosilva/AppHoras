@@ -1,0 +1,26 @@
+<!--
+  Generated template for the ProjetosAtivos page.
+
+  See http://ionicframework.com/docs/v2/components/#navigation for more info on
+  Ionic pages and navigation.
+-->
+<ion-header>
+
+  <ion-navbar>
+    <ion-title>Projetos Ativos</ion-title>
+  </ion-navbar>
+
+</ion-header>
+
+
+<ion-content padding>
+  <div [ngClass]="isCore() ? 'borda' : 'nada'">
+
+  <ion-list>
+    <button [color]="proj.ativo ? 'primary' : '#808080'" ion-item *ngFor="let proj of projetos" (click)="proj.ativo=!proj.ativo; itemSelected(proj)">
+        {{exibeProjeto(proj.NomeProjeto, proj.Descricao)}}
+    </button>
+  </ion-list>
+
+</div>
+</ion-content>

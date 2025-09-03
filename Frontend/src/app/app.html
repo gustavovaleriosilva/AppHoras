@@ -1,0 +1,61 @@
+<!--<ion-menu [content]="content" *ngIf="!isPC" id="menu1">-->
+  <ion-menu [content]="content" [hidden]="!showMenu" id="menu1">
+  <ion-header>
+    <ion-toolbar>
+      <ion-title>Menu</ion-title>
+      <p></p>
+      <p></p>
+      <font> Olá, {{user}}</font>
+    </ion-toolbar>
+  </ion-header>
+
+  <p></p>
+  <p></p>
+  <p></p>
+
+  <ion-content>
+    <ion-list>
+      <button menuClose="menu1" ion-item *ngFor="let p of pages" (click)="openPage(p)">
+        {{p.title}}
+      </button>
+
+          <button menuClose="menu1" *ngIf="user=='Evandro' || user=='evandro' || user=='Adriano'
+          || user=='adriano' || user=='Gustavo Valerio' || user=='Mariana Querino' " ion-item (click)="listaUsuarios()">
+            Lista de Usuários
+          </button>
+        <!--
+      -->
+
+          <button menuClose="menu1" *ngIf="user=='Adriano' || user=='adriano'"  ion-item (click)="timeline()">
+            Timeline
+          </button>
+
+        <button menuClose="menu1" ion-item (click)="logoff()">
+          Logoff
+        </button>
+    </ion-list>
+  </ion-content>
+
+</ion-menu>
+
+<!-- MENU DA DIREITA DESABILITADO
+<ion-menu [content]="content" side="right" [hidden]="!showMenu" id="menu2">
+  <ion-header>
+    <ion-toolbar>
+      <ion-title>Menu</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content>
+    <ion-list>
+      <button menuClose="menu2" ion-item *ngFor="let p of pages" (click)="openPage(p)">
+        {{p.title}}
+      </button>
+    </ion-list>
+  </ion-content>
+
+</ion-menu>
+ MENU DA DIREITA DESABILITADO  -->
+
+
+<ion-nav [root]="rootPage" #content swipeBackEnabled="false"></ion-nav>

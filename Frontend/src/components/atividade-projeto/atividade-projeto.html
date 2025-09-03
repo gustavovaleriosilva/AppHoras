@@ -1,0 +1,195 @@
+<!--
+  Generated template for the AtividadeProjeto component.
+
+  See https://angular.io/docs/ts/latest/api/core/index/ComponentMetadata-class.html
+  for more info on Angular 2 Components.
+-->
+
+<!-- {{text}} -->
+
+<!-- {{isDetalhado}} -->
+
+<ion-item [ngClass]="{'boldT' : prj.projetoAtivo}">
+  <!--  <ion-toggle color="azulEscuro" [(ngModel)]="prj.projetoAtivo"  checked="false" (ionChange)="updateToogle(prj.projetoAtivo,prj.listaAtividades)"></ion-toggle> -->
+  <ion-toggle *ngIf="!blockNote" [(ngModel)]="prj.projetoAtivo" checked="false" (ionChange)="eventoIonChanged()"></ion-toggle>
+  <ion-label>
+    <b>
+      <font size=4 [color]="prj.projetoAtivo ? '#0000ff' : '#808080'">{{prj.NomeProjeto}}</font>
+    </b>
+    <font size=1 style="border-radius: 0px;" [color]="prj.projetoAtivo ? '#0000ff' : '#808080'">
+      <br> {{prj.Descricao}}</font>
+  </ion-label>
+</ion-item>
+
+
+
+
+<ion-list [ngClass]="'interna'" *ngIf="prj.projetoAtivo">
+
+  <ion-item  *ngIf="isDetalhado" style="padding:8px!important;margin:0px!important;border-radius: 0px;background-color:#def1f9 !important; color:'#0000ff'" [ngClass]="prj.projetoAtivo ? 'bold' : 'out'"
+  no-lines>
+  <ion-label><font size=3 color='#0000ff'  >CAE</font> </ion-label>
+     <ion-toggle  [(ngModel)]="prj.isCAE" (ionChange)="eventoMudou()" ></ion-toggle>
+  </ion-item>
+
+  <!-- <ion-item style="padding:0px!important;margin:0px!important;border-radius: 0px;" [ngClass]="prj.projetoAtivo ? 'bold' : 'out'"
+    no-lines>
+    <ion-label>
+      <font size=3>Observações gerais</font>
+      <font size=1.5 color='gray' style="display: block; margin: 5px 0;line-height:0px;">
+        <br> (Observação única em todas atividades)</font>
+    </ion-label>
+    <ion-checkbox [(ngModel)]="isObsGeralPercent"></ion-checkbox>
+  </ion-item>
+
+  <ion-list style="padding:0px!important;margin:0px!important;" *ngIf="isObsGeralPercent" class="no-padding">
+    <ion-item>
+      <ion-input style="padding:0px!important;margin:0px!important;" [(ngModel)]="ObsGeralPercent" placeholder="Observações gerais"></ion-input>
+    </ion-item>
+  </ion-list> -->
+
+  <br><br>
+
+  <ion-list *ngFor="let ap of prj.listaAtividades; let i_a = index" [ngClass]="'teste'">
+
+      <div (tap)="processaClick(ap)" (press)="processaClick(ap)"
+        class=" "
+        [ngStyle]="{'color': ap.ativo ? ' #FFFFFF' : '#387ef5' ,
+                    'backgroundColor': ap.ativo ? ' #387ef5' : 'transparent',
+                    'border-width': ap.ativo ? '0px' : '1px'
+                  }"
+        style="
+
+        border-style: solid;
+        border-color: #387ef5;
+        box-shadow: none;
+        border-radius: 15px;
+        position: relative!important;
+        top:0!important; left:0; z-index:3;
+        margin-left: 10px;
+        margin-right: 9%;
+        padding-bottom: 5px;
+        cursor: pointer;
+        "
+        >
+
+        <div *ngIf=" ap.ativo"
+        style="
+                    width: 100%;
+                    position: relative;
+                    border-radius: 10px;
+                    background-color: #c5c5c5 !important;
+                    top:-1px;
+                    left:0;
+                    padding-bottom: 0px;
+                    z-index:2;
+                    "
+        >
+        <div *ngIf=" ap.ativo"
+
+
+        [ngStyle]="{'width' : ajustaPorcentagem(ap.porcentagemRealizadoVendido) + '%',
+                  'background-color' : calculaCor(ap.porcentagemRealizadoVendido) }"
+        style="
+
+                    position: relative !important;
+                    border-radius: 10px;
+                    /*background-color: #519251 !important;  */
+                    top: 0px;
+                    left:0;
+                    padding-bottom: 10px;
+                    z-index:2;
+                    "
+        >
+          </div>
+        </div>
+        <div
+        [ngStyle]="{'color': ap.ativo ? ' #FFFFFF' : '#387ef5' , 'backgroundColor': ap.ativo ? ' #387ef5' : 'transparent'}"
+        style="
+          position: relative !important;
+          border-radius: 10px;
+          top:0;
+          left: 0;
+          text-align: center;
+          z-index:1;
+          padding-top: 2px;
+          "
+          >
+          <ion-icon [name]="icone(ap.idAtividade)" [color]="ap.ativo ? '#FFFFFF' : '#808080'"></ion-icon>
+          {{ap.NomeAtividade}} {{exibePorcentagem(ap.porcentagemRealizadoVendido,ap.ativo)}}
+        </div>
+      </div>
+
+    <ion-list *ngIf="ap.ativo" [ngClass]="isCore() ? 'borda' : 'nada'">
+
+      <ion-list no-lines *ngIf="isDetalhado">
+        <ion-list>
+
+          <ion-item style="padding:0px!important;margin:0px!important;border-radius: 0px;" [ngClass]="prj.projetoAtivo ? 'bold' : 'out'"
+            no-lines>
+            <ion-label>
+              <font size=3>Observações gerais</font>
+              <font size=1.5 color='gray' style="display: block; margin: 5px 0;line-height:0px;">
+                <br> (Observação única em todas atividades)</font>
+            </ion-label>
+            <ion-checkbox [(ngModel)]="isObsGeral"></ion-checkbox>
+          </ion-item>
+
+          <ion-list style="padding:0px!important;margin:0px!important;" *ngIf="isObsGeral" class="no-padding">
+            <ion-item style="padding:0px!important;margin:0px!important;" [ngClass]="prj.projetoAtivo ? 'bold' : 'out'">
+              <ion-input style="padding:0px!important;margin:0px!important;" [(ngModel)]="ap.ObsGeral" placeholder="Observações gerais"></ion-input>
+            </ion-item>
+          </ion-list>
+
+          <ion-item style="padding:0px!important;margin:0px!important;" no-lines [ngClass]="prj.projetoAtivo ? 'bold' : 'out'">
+            <button  ion-button item-end small (click)="showPrompt(ap)">Nova atividade</button>
+          </ion-item>
+
+          <ion-item style="background-color: #ffe0e0 !important; border-radius: 10px;" no-lines text-wrap *ngIf="contaSubAtividades(ap)==0">
+            <font size=2.5 style="word-wrap:break-word;flex-flow: column;" color='red'>
+              No preenchimento detalhado é obrigatório o preenchimento dos horários das atividades.</font>
+            <br>
+            <font size=2.5 style="word-wrap:break-word;flex-flow: column;">Clique no botão nova atividade para continuar o preenchimento.</font>
+          </ion-item>
+
+          <div *ngIf="contaSubAtividades(ap)>0">
+            <font style="" size=2>Atividades</font>
+            <br>
+            <ion-list *ngFor="let subatv of ap.subatividades; let i_sa = index" no-lines>
+              <ion-item-sliding [ngClass]="'subat'" #item>
+                <ion-item>
+                  <div style=" float: left;" style="margin:3px!important;">
+                    <ion-icon [name]="icone(ap.idAtividade)" [color]="ap.ativo ? '#FFFFFF' : '#808080'">
+                      <font style="" size=1.5> {{ap.NomeAtividade}} </font>
+                    </ion-icon>
+                  </div>
+                  <div style=" float: left;">
+                    <font style="" size=2.5>{{subatv.horaInicial}} até {{subatv.horaFinal}}</font>
+                    <br>
+                    <ion-note item-end>
+                      <font style="" size=1.5>{{subatv.obs}}</font>
+                    </ion-note>
+                  </div>
+                </ion-item>
+                <ion-item-options side="right">
+                  <button ion-button color="danger" (click)="deleteSubAt(ap.subatividades,i_sa)">Remover</button>
+                </ion-item-options>
+              </ion-item-sliding>
+            </ion-list>
+          </div>
+        </ion-list>
+
+      </ion-list>
+    </ion-list>
+    <div style="padding-top:2px!important;margin:0px!important;"></div>
+
+
+    <!--     <ion-icon [name]="icone(ap.idAtividade)" item-start [color]="ap.ativo ? 'azulEscuro' : 'cinza'"></ion-icon>
+    <ion-label>
+    <b><font size=3 [color]="ap.ativo ? '#000066' : '#808080'">
+  </font></b>    </ion-label>
+
+  {{ap.NomeAtividade}}
+</button>-->
+  </ion-list>
+</ion-list>
